@@ -322,8 +322,7 @@ function cry(){ scene(3, "으아앙 왜 때려!!", [["한 대 더 때리기", ()
 function giveUp(){ scene(4, "알았어... 요기로 들어가... 훌쩍", [["들어가기", openDoor]]); }
 
 function hit(next){
-  busy = true;
-  if (calm) return next();
+  busy = true; // 망치는 직접 눌러서 나오는 짧은 장면이라 '동작 줄이기' 설정에서도 보여줌
   $("hammer").animate([{opacity:1,transform:"rotate(38deg)"},{opacity:1,transform:"rotate(52deg)",offset:.55},{opacity:1,transform:"rotate(-14deg)"}], {duration:480,easing:"ease-in"}).onfinish = () => {
     next();
     $("hammer").animate([{opacity:1,transform:"rotate(-14deg)"},{opacity:1,transform:"rotate(-6deg)",offset:.5},{opacity:0,transform:"rotate(20deg)"}], {duration:450});
