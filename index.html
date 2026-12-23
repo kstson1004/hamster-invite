@@ -46,7 +46,14 @@ h3{font-size:22px;color:var(--rose)}
 .pill{position:relative;background:var(--pink);color:var(--rose);border:4px solid var(--white);outline:2px solid var(--deep);border-radius:99px;display:flex;justify-content:space-evenly;align-items:center;height:92px;font-size:46px}
 .pill svg{position:absolute;width:84px;left:50%;bottom:calc(100% - 12px);transform:translateX(-50%);z-index:-1}
 @media (max-width:360px){.pill{font-size:36px}.pill .h{width:16px}}
-.wait{text-align:center;font-size:28px;opacity:.75}
+.wait{position:relative;text-align:center;font-size:28px;line-height:1.2}
+.wait span{opacity:.7}
+.nap{position:absolute;left:50%;bottom:calc(100% + 1px);width:70px;margin-left:-35px;overflow:visible}
+.wait small{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--rose);white-space:nowrap}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 2.6s ease-in-out infinite alternate}
+@keyframes breath{from{transform:scale(1)}to{transform:scale(1.03,1.07)}}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(-4px,10px)}35%,65%{opacity:1}100%{opacity:0;transform:translate(5px,-10px)}}
 
 .letter{position:relative;background:var(--blush);border:5px solid var(--white);outline:2px dashed var(--deep);border-radius:28px;padding:34px 26px 38px}
 .letter h2+p{margin-top:6px}
@@ -69,21 +76,29 @@ dd{margin:0}
 .tabs [aria-selected=true]{background:var(--rose);border-color:var(--rose);color:var(--white)}
 .secret{padding-top:8px}
 .secret>p{margin:8px 0 26px}
-.env{position:relative;background:var(--pink);border:5px solid var(--white);outline:2px solid var(--deep);border-radius:22px;aspect-ratio:8/5;overflow:hidden}
-.env svg{position:absolute;inset:0;width:100%;height:100%}
-.flap{transform-origin:50% 0;transition:transform .6s ease}
-.seal{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:212px;display:flex;gap:4px;transition:top .6s ease}.seal svg{position:static;display:block;width:104px;height:auto}
+.env{position:relative;z-index:1;aspect-ratio:8/5}
+.env>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.e-back{z-index:1}.paper{z-index:2}.e-front{z-index:3}
+.env>.e-flap{z-index:4;height:65%;transform-origin:50% 2%}
+.inside-out path{fill:#F2AFC0}
+.paper{position:absolute;left:14px;right:14px;top:10%;perspective:1500px;visibility:hidden}
+.fold{position:relative;transform-style:preserve-3d}
+.fold .fold{position:absolute;left:0;right:0;top:100%;transform-origin:50% 0}
+.face,.rear{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face{position:relative;height:100%}
+.face>.letter{position:absolute;left:0;right:0;margin:0}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(#A8434F00,#A8434F55);opacity:var(--shade,0)}
+.rear{position:absolute;inset:0;background:linear-gradient(#F6C3D0,#FCE0E8);border:solid var(--white);border-width:0 5px;box-shadow:inset 0 0 0 1px #F9C6D3;transform:rotateX(180deg)}
+.seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:212px;display:flex;gap:4px}.seal svg{position:static;display:block;width:104px;height:auto}
 .status{margin-top:20px;text-align:center}
 .status strong{display:block;font:800 27px/1.3 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
 .status .count{margin-top:4px;font-variant-numeric:tabular-nums}
 button.open{margin-top:14px;background:var(--rose);color:var(--white);border:0;border-radius:99px;font-size:20px;padding:14px 30px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.opened .flap{transform:scaleY(-1)}
-.opened .env{margin-top:26px}
-
-.opened .env{aspect-ratio:8/3.5;transition:aspect-ratio .6s ease}
-.opened #hint,.opened .status{display:none}
-#inside{margin:-26px 14px 0;position:relative}
+.opened .env,.opened #hint,.opened .status{display:none}
+.secret{position:relative;scroll-margin-top:24px}
+#inside{margin:96px 14px 0;position:relative;isolation:isolate}
+#inside .seal{z-index:-1;top:-82px;transform:translateX(-50%)}
 #inside:empty{display:none}
 #intro{min-height:100svh;max-width:560px;margin:0 auto;padding:24px 22px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .say{position:relative;background:var(--white);border:3px solid var(--deep);border-radius:30px;padding:18px 26px;font:800 clamp(25px,7.4vw,34px)/1.35 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;text-align:center;min-width:60%}
@@ -118,6 +133,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .fall{top:-50px;animation:fall linear infinite}
 .fall svg{animation:sway ease-in-out infinite alternate}
 @keyframes fall{to{transform:translateY(calc(100vh + 110px))}}
+@property --shade{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes sway{from{transform:translateX(-22px) rotate(-50deg)}to{transform:translateX(22px) rotate(50deg)}}
 .rise{top:100%;animation:rise linear infinite}
 .rise svg{animation:drift 3.5s ease-in-out infinite alternate}
@@ -163,13 +179,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 
 <main id="invite" hidden>
   <div class="top">
-  <button class="nick" id="nick" aria-label="애칭 바꾸기">애기공쥬야</button>
+  <button class="nick" id="nick" aria-label="애칭 바꾸기">애기공쥬</button>
   <h1>1월에 시간<br>비워줘</h1>
   <svg class="balloons" viewBox="0 0 120 150" aria-hidden="true"><g class="bob" style="animation-delay:0s"><path d="M30 79Q39 112 60 148" fill="none" stroke="#C98A97" stroke-width="1.5"/><path d="M26 83l4-6 4 6Z" fill="#F9C6D3"/><ellipse cx="30" cy="52" rx="21" ry="26" fill="#F9C6D3" stroke="#FFFDFD" stroke-width="2.5"/><ellipse cx="23" cy="43" rx="4.500" ry="8" fill="#FFFDFD" opacity=".6" transform="rotate(20 23 43)"/></g><g class="bob" style="animation-delay:-1.2s"><path d="M91 83Q81.7 116 60 148" fill="none" stroke="#C98A97" stroke-width="1.5"/><path d="M87 87l4-6 4 6Z" fill="#F9D38C"/><ellipse cx="91" cy="56" rx="21" ry="26" fill="#F9D38C" stroke="#FFFDFD" stroke-width="2.5"/><ellipse cx="84" cy="47" rx="4.500" ry="8" fill="#FFFDFD" opacity=".6" transform="rotate(20 84 47)"/></g><g class="bob" style="animation-delay:-2.1s"><path d="M60 61Q60 94 60 148" fill="none" stroke="#C98A97" stroke-width="1.5"/><path d="M56 65l4-6 4 6Z" fill="#D8697C"/><ellipse cx="60" cy="34" rx="21" ry="26" fill="#D8697C" stroke="#FFFDFD" stroke-width="2.5"/><ellipse cx="53" cy="25" rx="4.500" ry="8" fill="#FFFDFD" opacity=".6" transform="rotate(20 53 25)"/></g><g class="bob" style="animation-delay:-0.6s"><path d="M62 109Q61.4 142 60 148" fill="none" stroke="#C98A97" stroke-width="1.5"/><path d="M58 113l4-6 4 6Z" fill="#EE9DB3"/><ellipse cx="62" cy="82" rx="21" ry="26" fill="#EE9DB3" stroke="#FFFDFD" stroke-width="2.5"/><ellipse cx="55" cy="73" rx="4.500" ry="8" fill="#FFFDFD" opacity=".6" transform="rotate(20 55 73)"/></g></svg>
   <p class="lead">이번 생일엔 사흘 동안 네 옆에 꼭 붙어 있을게.</p>
   </div>
 
-  <div class="dates num" role="img" aria-label="1월 16일과 17일, 그리고 생일인 19일">
+  <div class="dates num" role="img" aria-label="1월 16일과 17일, 18일은 하루 쉬고, 생일인 19일">
     <div class="pill"><svg class="tiger" viewBox="0 0 120 140" aria-hidden="true">
         <g fill="#FBD3A6" stroke="#E3A06C" stroke-width="3"><circle cx="24" cy="56" r="17"/><circle cx="96" cy="56" r="17"/><ellipse cx="60" cy="92" rx="54" ry="44"/></g>
         <g fill="#FFFDFD"><circle cx="25" cy="57" r="8"/><circle cx="95" cy="57" r="8"/><ellipse cx="60" cy="108" rx="24" ry="17"/></g>
@@ -178,7 +194,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
         <g fill="#4B3030"><circle cx="40" cy="92" r="4.5"/><circle cx="80" cy="92" r="4.5"/><ellipse cx="60" cy="101" rx="5" ry="3.6"/></g>
         <path d="M51 107q4.500 6 9 0q4.500 6 9 0" fill="none" stroke="#4B3030" stroke-width="2.5" stroke-linecap="round"/>
       </svg><span>16</span><svg class="h" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg><span>17</span></div>
-    <div class="wait">18</div>
+    <div class="wait"><svg class="nap" viewBox="0 0 120 112" aria-hidden="true"><path class="zz" style="animation-delay:0s" d="M99 38h9l-9 9h9" fill="none" stroke="#A8434F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="zz" style="animation-delay:-2s" d="M104 16h12l-12 12h12" fill="none" stroke="#A8434F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path class="zz" style="animation-delay:-1s" d="M94 2h8l-8 8h8" fill="none" stroke="#A8434F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="6" y="62" width="108" height="42" rx="20" fill="#FFFDFD" stroke="#EE9DB3" stroke-width="3"/>
+        <g class="breath">
+        <g stroke="#D9963F" stroke-width="2.500" stroke-linejoin="round"><path d="M33 45C22 40 17 27 23 22c7-4 18 4 22 14Z" fill="#B98C86"/><path d="M81 45c11-5 16-18 10-23-7-4-18 4-22 14Z" fill="#B98C86"/><path d="M57 30c17 0 27 9 31 22 3 8 17 14 17 29 0 17-20 23-48 23S9 98 9 81c0-15 14-21 17-29 4-13 14-22 31-22Z" fill="#F4B45F"/></g>
+        <path d="M57 56c5 0 7 7 13 9 9 2 32 1 32 17 0 14-19 20-45 20S12 96 12 82c0-16 23-15 32-17 6-2 8-9 13-9Z" fill="#FFFAF3"/>
+        <path d="M57 32c3 7 3 14 0 21-3-7-3-14 0-21Z" fill="#D9963F" opacity=".55"/>
+        <g fill="none" stroke="#4B3030" stroke-width="3.200" stroke-linecap="round"><path d="M33 60q5.500 5 11 0M70 60q5.500 5 11 0"/><path d="M51 76q3 4 6 0q3 4 6 0" stroke-width="2.200"/></g>
+        <path d="M54.200 78.500h5.600v4.500q-2.800 1.600-5.600 0Z" fill="#FFFDFD" stroke="#C9A79A" stroke-width="1.200"/>
+        <path d="M52.500 69.500q4.500-2.500 9 0-1 5-4.500 5.500-3.500-.5-4.500-5.500Z" fill="#EE7F95"/>
+        <g fill="#F9A9B6" opacity=".85"><ellipse cx="25" cy="77" rx="8" ry="5"/><ellipse cx="89" cy="77" rx="8" ry="5"/></g>
+        <g stroke="#B98C86" stroke-width="1.300" stroke-linecap="round"><path d="M38 72l-15-3M38 76l-15 2M76 72l15-3M76 76l15 2"/></g>
+        <path d="M8 94q12-7 24 0t24 0 24 0 24 0q8-4 8 2v6q0 9-9 9H17q-9 0-9-9Z" fill="#F9C6D3" stroke="#EE9DB3" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#F9B3BC" stroke="#E58FA0" stroke-width="1.500"><ellipse cx="45" cy="93" rx="6.500" ry="5"/><ellipse cx="69" cy="93" rx="6.500" ry="5"/></g></g></svg><span>18</span><small>충전 중</small></div>
     <div class="pill"><svg viewBox="0 0 120 140" aria-hidden="true">
         <g fill="#FFFDFD" stroke="#EE9DB3" stroke-width="3"><ellipse cx="38" cy="34" rx="15" ry="31" transform="rotate(-10 38 34)"/><ellipse cx="82" cy="34" rx="15" ry="31" transform="rotate(10 82 34)"/><ellipse cx="60" cy="92" rx="54" ry="44"/></g>
         <g fill="#F9C6D3"><ellipse cx="38" cy="33" rx="7" ry="20" transform="rotate(-10 38 33)"/><ellipse cx="82" cy="33" rx="7" ry="20" transform="rotate(10 82 33)"/><ellipse cx="24" cy="99" rx="9" ry="6"/><ellipse cx="96" cy="99" rx="9" ry="6"/></g>
@@ -190,7 +218,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
   <section class="who">
     <h2>초대받은 사람</h2>
     <ul><li><button><svg class="ic" viewBox="0 0 36 32" aria-hidden="true"><path d="M5 11l7 6 6-11 6 11 7-6-3 16H8Z" fill="#F9D38C" stroke="#DFA24E" stroke-width="2" stroke-linejoin="round"/><g fill="#EE9DB3"><circle cx="5" cy="10" r="2.6"/><circle cx="18" cy="5" r="2.8"/><circle cx="31" cy="10" r="2.6"/></g><circle cx="18" cy="21" r="2.6" fill="#A8434F"/><g fill="#FFFDFD"><circle cx="12" cy="22" r="1.6"/><circle cx="24" cy="22" r="1.6"/></g></svg>애기공쥬</button></li><li><button><svg class="ic" viewBox="2 34 116 106" aria-hidden="true"><g fill="#FBD3A6" stroke="#E3A06C" stroke-width="3"><circle cx="24" cy="56" r="17"/><circle cx="96" cy="56" r="17"/><ellipse cx="60" cy="92" rx="54" ry="44"/></g><g fill="#FFFDFD"><circle cx="25" cy="57" r="8"/><circle cx="95" cy="57" r="8"/><ellipse cx="60" cy="108" rx="24" ry="17"/></g><g fill="none" stroke="#7A4A35" stroke-width="5" stroke-linecap="round"><path d="M60 54v15M47 57l2 10M73 57l-2 10M11 84l11 3M10 98l10-1M109 84l-11 3M110 98l-10-1"/></g><g fill="#F9B9C0"><ellipse cx="30" cy="106" rx="8" ry="5.5"/><ellipse cx="90" cy="106" rx="8" ry="5.5"/></g><g fill="#4B3030"><circle cx="40" cy="92" r="4.5"/><circle cx="80" cy="92" r="4.5"/><ellipse cx="60" cy="101" rx="5" ry="3.6"/></g><path d="M51 107q4.500 6 9 0q4.500 6 9 0" fill="none" stroke="#4B3030" stroke-width="2.5" stroke-linecap="round"/></svg>호양이</button></li><li><button><svg class="ic" viewBox="0 0 48 36" aria-hidden="true"><g fill="#FFFDFD" stroke="#EE9DB3" stroke-width="1.8" stroke-linejoin="round"><path d="M16 20C12 11 4 10 2 13c0 3 2 4 3 5-1 2 1 4 3 4 0 3 4 5 8 3Z"/><path d="M32 20c4-9 12-10 14-7 0 3-2 4-3 5 1 2-1 4-3 4 0 3-4 5-8 3Z"/></g><circle cx="24" cy="23" r="11" fill="#FFE9D6" stroke="#E9B48F" stroke-width="1.6"/><ellipse cx="24" cy="6" rx="8" ry="3" fill="none" stroke="#F0B95B" stroke-width="2.4"/><g fill="none" stroke="#4B3030" stroke-width="1.7" stroke-linecap="round"><path d="M17.500 22q1.700-2 3.400 0M27.100 22q1.700-2 3.400 0M21.800 26.500q2.200 2 4.400 0"/></g><g fill="#F9B9C0"><circle cx="17" cy="26" r="2"/><circle cx="31" cy="26" r="2"/></g></svg>애기천사</button></li><li><button><svg class="ic" viewBox="0 0 38 36" aria-hidden="true"><circle cx="18" cy="20" r="14" fill="#FFE3B0" stroke="#E9B25F" stroke-width="1.8"/><g fill="none" stroke="#4B3030" stroke-width="2" stroke-linecap="round"><path d="M10 18.500q2.200-2.800 4.400 0M21.600 18.500q2.200-2.800 4.400 0M13.500 25q4.500 4.500 9 0"/></g><g fill="#F59AAE"><ellipse cx="9.500" cy="23.500" rx="2.800" ry="2"/><ellipse cx="26.500" cy="23.500" rx="2.800" ry="2"/></g><path transform="translate(22 0) scale(0.62)" fill="#E0647C" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><path transform="translate(0 1) scale(0.4)" fill="#EE9DB3" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg>사랑둥이</button></li><li><button><svg class="ic" viewBox="0 0 38 32" aria-hidden="true"><path transform="translate(0 3) scale(1.12)" fill="#A8434F" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><path transform="translate(20 0) scale(0.7)" fill="#E0647C" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg>사랑이 가득한 지예</button></li></ul>
-    <p>다섯 명 같지만 전부 너야 <svg class="h" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg></p>
+    <p>다섯 명 같지만 전부 공쥬야 <svg class="h" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg></p>
   </section>
 
   <svg class="party" viewBox="0 0 320 180" aria-hidden="true"><ellipse cx="160" cy="170" rx="150" ry="9" fill="#EE9DB3" opacity=".35"/><g stroke="#FFFDFD" stroke-width="2.500" stroke-linejoin="round"><rect x="26" y="118" width="52" height="50" rx="4" fill="#F9D38C"/><rect x="22" y="109" width="60" height="14" rx="4" fill="#F9D38C"/><path d="M47 109h10v59h-10Z" fill="#D8697C"/><path d="M52 109c-8-18-26-12-20-4 3 4 12 4 20 4c8-18 26-12 20-4-3 4-12 4-20 4Z" fill="#D8697C"/></g><g stroke="#FFFDFD" stroke-width="2.500" stroke-linejoin="round"><rect x="244" y="106" width="54" height="62" rx="4" fill="#D8697C"/><rect x="240" y="97" width="62" height="14" rx="4" fill="#D8697C"/><path d="M266 97h10v71h-10Z" fill="#FDE6EC"/><path d="M271 97c-8-18-26-12-20-4 3 4 12 4 20 4c8-18 26-12 20-4-3 4-12 4-20 4Z" fill="#FDE6EC"/></g><rect x="133" y="30" width="6" height="26" rx="2" fill="#FFFDFD" stroke="#EE9DB3" stroke-width="1.500"/><path class="flame" style="animation-delay:0s" d="M136 10c7 8 6 18 0 18s-7-10 0-18Z" fill="#F7B34C"/><rect x="157" y="30" width="6" height="26" rx="2" fill="#FFFDFD" stroke="#EE9DB3" stroke-width="1.500"/><path class="flame" style="animation-delay:-0.3s" d="M160 10c7 8 6 18 0 18s-7-10 0-18Z" fill="#F7B34C"/><rect x="181" y="30" width="6" height="26" rx="2" fill="#FFFDFD" stroke="#EE9DB3" stroke-width="1.500"/><path class="flame" style="animation-delay:-0.55s" d="M184 10c7 8 6 18 0 18s-7-10 0-18Z" fill="#F7B34C"/><g stroke="#EE9DB3" stroke-width="2.500"><rect x="118" y="54" width="84" height="48" rx="12" fill="#FFFDFD"/><rect x="98" y="98" width="124" height="66" rx="14" fill="#FDE6EC"/></g><path d="M119 66c0-14 82-14 82 0v8c0 9-11 9-11 0 0-8-12-8-12 0 0 14-13 14-13 0 0-8-12-8-12 0 0 11-12 11-12 0 0-8-11-8-11 0 0 9-11 9-11 0Z" fill="#EE9DB3"/><path d="M99 112c0-15 122-15 122 0v8c0 12-15 12-15 0 0-9-15-9-15 0 0 17-16 17-16 0 0-9-15-9-15 0 0 13-15 13-15 0 0-9-15-9-15 0 0 15-16 15-16 0 0-9-15-9-15 0 0 10-15 10-15 0Z" fill="#D8697C"/><path transform="translate(149 136) scale(0.92)" fill="#A8434F" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><path transform="translate(118 142) scale(0.6)" fill="#EE9DB3" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><path transform="translate(188 142) scale(0.6)" fill="#EE9DB3" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><rect x="84" y="162" width="152" height="8" rx="4" fill="#FFFDFD" stroke="#EE9DB3" stroke-width="2"/></svg>
@@ -208,6 +236,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
     <svg class="camp" viewBox="0 0 320 170" aria-hidden="true"><defs><clipPath id="cc"><rect width="320" height="170" rx="20"/></clipPath></defs><g clip-path="url(#cc)"><rect width="320" height="170" fill="#5B3B57"/><circle cx="268" cy="66" r="17" fill="#FFEBC2"/><circle cx="260" cy="61" r="15" fill="#5B3B57"/><path class="tw" style="animation-delay:0s" transform="translate(36 74) scale(0.7)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FCE3A8"/><path class="tw" style="animation-delay:-0.8s" transform="translate(98 62) scale(0.5)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FCE3A8"/><path class="tw" style="animation-delay:-1.5s" transform="translate(216 68) scale(0.6)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FCE3A8"/><path class="tw" style="animation-delay:-0.4s" transform="translate(300 98) scale(0.5)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FCE3A8"/><path class="tw" style="animation-delay:-2s" transform="translate(160 72) scale(0.45)" d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FCE3A8"/><path d="M0 26Q160 72 320 26" fill="none" stroke="#C99BAF" stroke-width="2"/><circle class="tw" style="animation-delay:0s" cx="20.0" cy="35.2" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-0.3s" cx="66.6" cy="44.5" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-0.6s" cx="113.2" cy="50.1" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-0.8999999999999999s" cx="159.8" cy="52.0" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-1.2s" cx="206.4" cy="50.1" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-1.5s" cx="253.0" cy="44.6" r="4.500" fill="#FFD983"/><circle class="tw" style="animation-delay:-1.7999999999999998s" cx="299.6" cy="35.3" r="4.500" fill="#FFD983"/><path d="M0 138Q80 120 170 134T320 130V170H0Z" fill="#8C5A78"/><g stroke="#FFFDFD" stroke-width="3" stroke-linejoin="round"><path d="M104 74 168 150H40Z" fill="#FDE6EC"/><path d="M104 74 126 150H82Z" fill="#F7B34C"/><path d="M104 74 82 150H72Z" fill="#EE9DB3"/><path d="M104 74l22 76h10Z" fill="#EE9DB3"/></g><path transform="translate(95 46) scale(0.8)" fill="#EE9DB3" d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/><g><ellipse class="glow" cx="228" cy="140" rx="44" ry="26" fill="#F7B34C" opacity=".3"/><path d="M208 152l40-10M208 142l40 10" stroke="#5A3626" stroke-width="7" stroke-linecap="round"/><path class="flame" d="M228 98c18 18 18 46 0 46s-18-26-8-32c0 6 4 8 5 6 2-6 0-12 3-20Z" fill="#F28A4B"/><path class="flame" style="animation-delay:-.4s" d="M228 118c9 10 9 26 0 26s-9-14 0-26Z" fill="#FFD983"/></g></g></svg>
     <div class="day">
       <h3>둘만의 1박 2일 글램핑</h3>
+      <p>공주, 글램핑 가고 싶다 했잖아.<br>그래서 겨울 글램핑 준비했어!</p>
       <dl><dt>언제</dt><dd>1월 16일 토요일부터<br>17일 일요일까지</dd><dt>어디서</dt><dd>비밀 글램핑장<br>어딘지는 나중에 알려줄게</dd><dt>뭐 해</dt><dd>고기 구워 먹고, 불멍하고, 푹 쉬기</dd></dl>
     </div>
     <p class="dress">2부는 19일 화요일이야. 그날도 하루 종일 비워줘!</p>
@@ -216,11 +245,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
   <section class="secret" id="secret" role="tabpanel" aria-labelledby="tab2" hidden>
     <h2>생일 당일 데이트</h2>
     <p id="hint">뭐 할지는 아직 비밀이야 <svg class="h" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 1.500 12.300 1.500 7.900 1.500 4.700 4 2.500 6.800 2.500c2.100 0 4 1.100 5.200 3.100 1.200-2 3.100-3.100 5.200-3.100 2.800 0 5.300 2.200 5.300 5.400 0 4.400-3.500 8.100-10.500 13.100Z"/></svg><br>낮부터 밤까지 놀 거니까 화요일은 하루 종일 비워줘.</p>
-    <div class="env">
-      <svg viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 200 160 92 320 200Z" fill="#F5B3C4"/>
-        <path class="flap" d="M0 0H320L160 118Z" fill="#FDDDE5"/>
-      </svg>
+    <div class="env" id="env">
+      <svg class="e-back" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="3" width="314" height="194" rx="18" fill="#E58FA6" stroke="#FFFDFD" stroke-width="5"/></svg>
+      <div class="paper" id="paper" aria-hidden="true"></div>
+      <svg class="e-front" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><path d="M3 20 148 112q12 8 24 0L317 20V179q0 18-18 18H21Q3 197 3 179Z" fill="#F9C6D3" stroke="#FFFDFD" stroke-width="5" stroke-linejoin="round"/><path d="M10 192 146 100q14-9 28 0l136 92q-5 3-11 3H21q-6 0-11-3Z" fill="#F5B3C4"/></svg>
+      <svg class="e-flap" id="flap" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"><path d="M20 3H300q17 0 15 12L174 120q-14 10-28 0L5 15Q3 3 20 3Z" fill="#FDDDE5" stroke="#FFFDFD" stroke-width="5" stroke-linejoin="round"/></svg>
       <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 140" aria-hidden="true">
         <g fill="#FFFDFD" stroke="#EE9DB3" stroke-width="3"><ellipse cx="38" cy="34" rx="15" ry="31" transform="rotate(-10 38 34)"/><ellipse cx="82" cy="34" rx="15" ry="31" transform="rotate(10 82 34)"/><ellipse cx="60" cy="92" rx="54" ry="44"/></g>
         <g fill="#F9C6D3"><ellipse cx="38" cy="33" rx="7" ry="20" transform="rotate(-10 38 33)"/><ellipse cx="82" cy="33" rx="7" ry="20" transform="rotate(10 82 33)"/><ellipse cx="24" cy="99" rx="9" ry="6"/><ellipse cx="96" cy="99" rx="9" ry="6"/></g>
@@ -247,7 +276,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 
 <script>
 const OPEN_AT = Date.parse("2027-01-18T00:00:00+09:00");
-const LETTER = "PGRpdiBjbGFzcz0ibGV0dGVyIj48aDI+7IOd7J28IOy2le2VmO2VtCA8c3ZnIGNsYXNzPSJoIiBzdHlsZT0iIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTIgMjFDNSAxNiAxLjUwMCAxMi4zMDAgMS41MDAgNy45MDAgMS41MDAgNC43MDAgNCAyLjUwMCA2LjgwMCAyLjUwMGMyLjEwMCAwIDQgMS4xMDAgNS4yMDAgMy4xMDAgMS4yMDAtMiAzLjEwMC0zLjEwMCA1LjIwMC0zLjEwMCAyLjgwMCAwIDUuMzAwIDIuMjAwIDUuMzAwIDUuNDAwIDAgNC40MDAtMy41MDAgOC4xMDAtMTAuNTAwIDEzLjEwMFoiLz48L3N2Zz48L2gyPjxwPjE57J287J2AIO2VmOujqCDsooXsnbwg64Sk6rCAIOyjvOyduOqzteydtOyVvC4gMu2YuOyEoCDtg4Dqs6Ag65qc67KF65qc67KFIOuNsOydtO2KuO2VmOyekC48L3A+PGRpdiBjbGFzcz0ibGluZSI+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PC9kaXY+PGgzIGNsYXNzPSJkYXRlIj4x7JuUIDE57J28IO2ZlOyalOydvDwvaDM+PG9sIGNsYXNzPSJzdG9wcyI+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNjAgNDQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyBzdHJva2U9IiNGRkZERkQiIHN0cm9rZS13aWR0aD0iMiI+PHJlY3QgeD0iNiIgeT0iMjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxOSIgcng9IjkiIGZpbGw9IiNGRkY2RUUiIHN0cm9rZT0iI0UzQjlBOCIvPjxwYXRoIGQ9Ik0zIDI0QzYgOCAyMCA1IDMyIDZzMjQgNiAyNSAxOGMtMTAgNS00NCA1LTU0IDBaIiBmaWxsPSIjRjI4QTZCIi8+PC9nPjxwYXRoIGQ9Ik0xNiAxMWw1IDEzTTI4IDhsNSAxN000MSA5bDQgMTQiIHN0cm9rZT0iI0ZGRDNDMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz48cCBjbGFzcz0idGltZSI+7Jik7ZuEIDHsi5w8L3A+PGgzPuygkOyLrOydgCDrp5vsnojripQg7LSI67ClPC9oMz48cCBjbGFzcz0id2hlcmUiPuyVleq1rOygleuhnOuNsOyYpOyXrSDqt7zsspg8L3A+PHA+7LSI67ClIOuToOuToO2VmOqyjCDrqLnqs6Ag642w7J207Yq4IOyLnOyeke2VmOyekC4g67Cw6rOg7ZSIIOyxhOuhnCDsmYAhPC9wPjwvbGk+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNTYgNDgiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTYgMTAgMjggMWwxMiA5IiBmaWxsPSJub25lIiBzdHJva2U9IiNBODQzNEYiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjQiIHk9IjkiIHdpZHRoPSI0OCIgaGVpZ2h0PSIzNyIgcng9IjMiIGZpbGw9IiNGOUQzOEMiIHN0cm9rZT0iI0RGQTI0RSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMTAiIHk9IjE1IiB3aWR0aD0iMzYiIGhlaWdodD0iMjUiIGZpbGw9IiNGRkZERkQiLz48cGF0aCBkPSJNMTAgNDBsMTEtMTUgOCA5IDYtNiAxMSAxMloiIGZpbGw9IiNFRTlEQjMiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIxIiByPSIzIiBmaWxsPSIjRjdCMzRDIi8+PC9zdmc+PHAgY2xhc3M9InRpbWUiPuyYpO2bhCAy7IucIDMw67aEPC9wPjxoMz7snqDsi6Tsl5DshJwg7KCE7IucIOuztOq4sDwvaDM+PHA+7IaQ7J6h6rOgIOyynOyynO2eiCDqtazqsr3tlZjsnpAuIOyLpOuCtOudvCDslYgg7LaU7JuMLjwvcD48L2xpPjxsaT48c3ZnIGNsYXNzPSJvYiIgdmlld0JveD0iMCAwIDU2IDUwIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTE0IDVoMjhjLTIgNCAxMSA5IDExIDIzIDAgMTItMTAgMjAtMjUgMjBTMyA0MCAzIDI4QzMgMTQgMTYgOSAxNCA1WiIgZmlsbD0iI0ZGRkRGRCIgc3Ryb2tlPSIjOEZDM0RBIiBzdHJva2Utd2lkdGg9IjIuNTAwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUgMjNxNi00IDEyIDB0MTIgMCAxMiAwIDEwIDBjNCAxNC02IDIzLTIzIDIzUzEgMzcgNSAyM1oiIGZpbGw9IiNCRkUzRjAiLz48cGF0aCBkPSJNMzcgMzNsOS02djEyWiIgZmlsbD0iI0YyOEE0QiIvPjxlbGxpcHNlIGN4PSIyOSIgY3k9IjMzIiByeD0iMTEiIHJ5PSI3IiBmaWxsPSIjRjdBMzVDIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIzMSIgcj0iMS42MDAiIGZpbGw9IiM0QjMwMzAiLz48ZyBmaWxsPSIjRkZGREZEIj48Y2lyY2xlIGN4PSIxMyIgY3k9IjMwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIyNCIgcj0iMS40MDAiLz48L2c+PC9zdmc+PHAgY2xhc3M9InRpbWUiPuyYpO2bhCA07IucPC9wPjxoMz7slrTtla0g7IaNIOy5tO2OmOyXkOyEnCDsiazquLA8L2gzPjxwPuusvOqzoOq4sOuTpCDsgqzsnbTsl5DshJwg64us64us7ZWcIOqxsCDrqLnsnLzrqbTshJwg7Ims7J6QLjwvcD48L2xpPjxsaT48c3ZnIGNsYXNzPSJvYiIgdmlld0JveD0iMCAwIDYwIDQ2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjQyIiByeD0iMTAiIGZpbGw9IiNGQkM5QTAiIHN0cm9rZT0iI0ZGRkRGRCIgc3Ryb2tlLXdpZHRoPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMjUiIHI9IjEwIiBmaWxsPSIjRjlEMzZCIi8+PHBhdGggZD0iTTQgMzBoNnYtOWg4djZoN3YtMTJoN3YxMGg3di02aDh2OGg5djdINFoiIGZpbGw9IiNEODY5N0MiLz48cGF0aCBkPSJNNCAzM2g1MnYzcTAgNy03IDdIMTFxLTcgMC03LTdaIiBmaWxsPSIjQTlDRkUzIi8+PHBhdGggZD0iTTI0IDM3aDEyTTI3IDQwLjUwMGg2IiBzdHJva2U9IiNGRkZERkQiIHN0cm9rZS13aWR0aD0iMS44MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPjxwIGNsYXNzPSJ0aW1lIj7smKTtm4QgNeyLnCAxMOu2hDwvcD48aDM+6rK97LmYIOq1rOqyve2VmOyekDwvaDM+PHA+NeyLnCA0MOu2hOyvpCDtlbTqsIAg7KC4LiDrhbjsnYQg67O06rOgIOyggOuFgSDrqLnsnLzrn6wg6rCA7J6QLjwvcD48L2xpPjxsaT48c3ZnIGNsYXNzPSJvYiIgdmlld0JveD0iMCAwIDUyIDQ4IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTE4IDM4VjEwbDI2LTZ2MjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0E4NDM0RiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE4IDE4bDI2LTYiIHN0cm9rZT0iI0E4NDM0RiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMzkiIHJ4PSI4IiByeT0iNiIgZmlsbD0iI0Q4Njk3QyIvPjxlbGxpcHNlIGN4PSIzOCIgY3k9IjMzIiByeD0iOCIgcnk9IjYiIGZpbGw9IiNEODY5N0MiLz48L3N2Zz48cCBjbGFzcz0idGltZSI+7KCA64WBIDfsi5w8L3A+PGgzPuyerOymiCDrk6TsnLzrqbTshJwg7KCA64WBPC9oMz48cCBjbGFzcz0id2hlcmUiPuqwleuCqOyXrSAxMOuyiCDstpzqtawg64+E67O0IDXrtoQ8L3A+PHA+7L2U7IqkIOyalOumrCA36rCA7KeA66W8IOuCmOuIoCDrqLnqs6AsIDjsi5zrtoDthLAg65287J2067iMIOyerOymiCDqs7Xsl7DsnbQg7Iuc7J6R64+8LjwvcD48L2xpPjwvb2w+PHAgY2xhc3M9ImRyZXNzIj7soIDrhYHsl5Qg7J6s7KaI67CUIOqwgOuLiOq5jCDsmrDrpqwg7IK07KedIOupiyDrgrTqs6Ag66eM64KY7J6QIDxzdmcgY2xhc3M9ImgiIHN0eWxlPSIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0xMiAyMUM1IDE2IDEuNTAwIDEyLjMwMCAxLjUwMCA3LjkwMCAxLjUwMCA0LjcwMCA0IDIuNTAwIDYuODAwIDIuNTAwYzIuMTAwIDAgNCAxLjEwMCA1LjIwMCAzLjEwMCAxLjIwMC0yIDMuMTAwLTMuMTAwIDUuMjAwLTMuMTAwIDIuODAwIDAgNS4zMDAgMi4yMDAgNS4zMDAgNS40MDAgMCA0LjQwMC0zLjUwMCA4LjEwMC0xMC41MDAgMTMuMTAwWiIvPjwvc3ZnPjwvcD48L2Rpdj4=";
+const LETTER = "PGRpdiBjbGFzcz0ibGV0dGVyIj48aDI+7IOd7J28IOy2le2VmO2VtCA8c3ZnIGNsYXNzPSJoIiBzdHlsZT0iIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTIgMjFDNSAxNiAxLjUwMCAxMi4zMDAgMS41MDAgNy45MDAgMS41MDAgNC43MDAgNCAyLjUwMCA2LjgwMCAyLjUwMGMyLjEwMCAwIDQgMS4xMDAgNS4yMDAgMy4xMDAgMS4yMDAtMiAzLjEwMC0zLjEwMCA1LjIwMC0zLjEwMCAyLjgwMCAwIDUuMzAwIDIuMjAwIDUuMzAwIDUuNDAwIDAgNC40MDAtMy41MDAgOC4xMDAtMTAuNTAwIDEzLjEwMFoiLz48L3N2Zz48L2gyPjxwPjE57J287J2AIO2VmOujqCDsooXsnbwg64Sk6rCAIOyjvOyduOqzteydtOyVvC48YnI+64KY66eM7J2YIOyVhOydtOuPjCE8L3A+PGRpdiBjbGFzcz0ibGluZSI+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PHN2ZyBjbGFzcz0iaCIgc3R5bGU9IiIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyIDIxQzUgMTYgMS41MDAgMTIuMzAwIDEuNTAwIDcuOTAwIDEuNTAwIDQuNzAwIDQgMi41MDAgNi44MDAgMi41MDBjMi4xMDAgMCA0IDEuMTAwIDUuMjAwIDMuMTAwIDEuMjAwLTIgMy4xMDAtMy4xMDAgNS4yMDAtMy4xMDAgMi44MDAgMCA1LjMwMCAyLjIwMCA1LjMwMCA1LjQwMCAwIDQuNDAwLTMuNTAwIDguMTAwLTEwLjUwMCAxMy4xMDBaIi8+PC9zdmc+PC9kaXY+PGgzIGNsYXNzPSJkYXRlIj4x7JuUIDE57J28IO2ZlOyalOydvDwvaDM+PG9sIGNsYXNzPSJzdG9wcyI+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNjAgNDQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyBzdHJva2U9IiNGRkZERkQiIHN0cm9rZS13aWR0aD0iMiI+PHJlY3QgeD0iNiIgeT0iMjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxOSIgcng9IjkiIGZpbGw9IiNGRkY2RUUiIHN0cm9rZT0iI0UzQjlBOCIvPjxwYXRoIGQ9Ik0zIDI0QzYgOCAyMCA1IDMyIDZzMjQgNiAyNSAxOGMtMTAgNS00NCA1LTU0IDBaIiBmaWxsPSIjRjI4QTZCIi8+PC9nPjxwYXRoIGQ9Ik0xNiAxMWw1IDEzTTI4IDhsNSAxN000MSA5bDQgMTQiIHN0cm9rZT0iI0ZGRDNDMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz48cCBjbGFzcz0idGltZSI+7Jik7ZuEIDHsi5w8L3A+PGgzPuygkOyLrOydgCDrp5vsnojripQg7LSI67ClPC9oMz48cD7stIjrsKUg65Og65Og7ZWY6rKMIOuoueqzoCDrjbDsnbTtirgg7Iuc7J6R7ZWY7J6QLiDrsLDqs6DtlIgg7LGE66GcIOyZgCE8L3A+PC9saT48bGk+PHN2ZyBjbGFzcz0ib2IiIHZpZXdCb3g9IjAgMCA1NiA0OCIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0xNiAxMCAyOCAxbDEyIDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0E4NDM0RiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNCIgeT0iOSIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjM3IiByeD0iMyIgZmlsbD0iI0Y5RDM4QyIgc3Ryb2tlPSIjREZBMjRFIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxMCIgeT0iMTUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyNSIgZmlsbD0iI0ZGRkRGRCIvPjxwYXRoIGQ9Ik0xMCA0MGwxMS0xNSA4IDkgNi02IDExIDEyWiIgZmlsbD0iI0VFOURCMyIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNGN0IzNEMiLz48L3N2Zz48cCBjbGFzcz0idGltZSI+7Jik7ZuEIDLsi5wgMzDrtoQ8L3A+PGgzPuyeoOyLpOyXkOyEnCDsoITsi5wg67O06riwPC9oMz48cD7shpDsnqHqs6Ag7LKc7LKc7Z6IIOq1rOqyve2VmOyekC4g7Iuk64K06528IOyViCDstpTsm4wuPC9wPjwvbGk+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNTYgNTAiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTQgNWgyOGMtMiA0IDExIDkgMTEgMjMgMCAxMi0xMCAyMC0yNSAyMFMzIDQwIDMgMjhDMyAxNCAxNiA5IDE0IDVaIiBmaWxsPSIjRkZGREZEIiBzdHJva2U9IiM4RkMzREEiIHN0cm9rZS13aWR0aD0iMi41MDAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNSAyM3E2LTQgMTIgMHQxMiAwIDEyIDAgMTAgMGM0IDE0LTYgMjMtMjMgMjNTMSAzNyA1IDIzWiIgZmlsbD0iI0JGRTNGMCIvPjxwYXRoIGQ9Ik0zNyAzM2w5LTZ2MTJaIiBmaWxsPSIjRjI4QTRCIi8+PGVsbGlwc2UgY3g9IjI5IiBjeT0iMzMiIHJ4PSIxMSIgcnk9IjciIGZpbGw9IiNGN0EzNUMiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjMxIiByPSIxLjYwMCIgZmlsbD0iIzRCMzAzMCIvPjxnIGZpbGw9IiNGRkZERkQiPjxjaXJjbGUgY3g9IjEzIiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjI0IiByPSIxLjQwMCIvPjwvZz48L3N2Zz48cCBjbGFzcz0idGltZSI+7Jik7ZuEIDTsi5w8L3A+PGgzPuyWtO2VrSDsho0g7Lm07Y6Y7JeQ7IScIOyJrOq4sDwvaDM+PHA+66y86rOg6riw65OkIOyCrOydtOyXkOyEnCDri6zri6ztlZwg6rGwIOuoueycvOuptOyEnCDsiazsnpAuPC9wPjwvbGk+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNjAgNDYiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNTYiIGhlaWdodD0iNDIiIHJ4PSIxMCIgZmlsbD0iI0ZCQzlBMCIgc3Ryb2tlPSIjRkZGREZEIiBzdHJva2Utd2lkdGg9IjIuNTAwIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIyNSIgcj0iMTAiIGZpbGw9IiNGOUQzNkIiLz48cGF0aCBkPSJNNCAzMGg2di05aDh2Nmg3di0xMmg3djEwaDd2LTZoOHY4aDl2N0g0WiIgZmlsbD0iI0Q4Njk3QyIvPjxwYXRoIGQ9Ik00IDMzaDUydjNxMCA3LTcgN0gxMXEtNyAwLTctN1oiIGZpbGw9IiNBOUNGRTMiLz48cGF0aCBkPSJNMjQgMzdoMTJNMjcgNDAuNTAwaDYiIHN0cm9rZT0iI0ZGRkRGRCIgc3Ryb2tlLXdpZHRoPSIxLjgwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+PHAgY2xhc3M9InRpbWUiPuyYpO2bhCA17IucIDEw67aEPC9wPjxoMz7qsr3suZgg6rWs6rK97ZWY7J6QPC9oMz48cD417IucIDQw67aE7K+kIO2VtOqwgCDsoLguIOuFuOydhCDrs7Tqs6Ag7KCA64WBIOuoueycvOufrCDqsIDsnpAuPC9wPjwvbGk+PGxpPjxzdmcgY2xhc3M9Im9iIiB2aWV3Qm94PSIwIDAgNTIgNDgiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTggMzhWMTBsMjYtNnYyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQTg0MzRGIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMThsMjYtNiIgc3Ryb2tlPSIjQTg0MzRGIiBzdHJva2Utd2lkdGg9IjUiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIzOSIgcng9IjgiIHJ5PSI2IiBmaWxsPSIjRDg2OTdDIi8+PGVsbGlwc2UgY3g9IjM4IiBjeT0iMzMiIHJ4PSI4IiByeT0iNiIgZmlsbD0iI0Q4Njk3QyIvPjwvc3ZnPjxwIGNsYXNzPSJ0aW1lIj7soIDrhYEgN+yLnDwvcD48aDM+7J6s7KaIIOuTpOycvOuptOyEnCDsoIDrhYE8L2gzPjxwPuy9lOyKpCDsmpTrpqwgN+qwgOyngOulvCDrgpjriKAg66i56rOgLCA47Iuc67aA7YSwIOudvOydtOu4jCDsnqzspogg6rO17Jew7J20IOyLnOyekeuPvC48L3A+PC9saT48L29sPjxwIGNsYXNzPSJkcmVzcyI+7KCA64WB7JeUIOyerOymiOuwlCDqsIDri4jquYwg7Jqw66asIOyCtOynnSDrqYsg64K06rOgIOunjOuCmOyekCA8c3ZnIGNsYXNzPSJoIiBzdHlsZT0iIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTIgMjFDNSAxNiAxLjUwMCAxMi4zMDAgMS41MDAgNy45MDAgMS41MDAgNC43MDAgNCAyLjUwMCA2LjgwMCAyLjUwMGMyLjEwMCAwIDQgMS4xMDAgNS4yMDAgMy4xMDAgMS4yMDAtMiAzLjEwMC0zLjEwMCA1LjIwMC0zLjEwMCAyLjgwMCAwIDUuMzAwIDIuMjAwIDUuMzAwIDUuNDAwIDAgNC40MDAtMy41MDAgOC4xMDAtMTAuNTAwIDEzLjEwMFoiLz48L3N2Zz48L3A+PC9kaXY+";
 
 const $ = id => document.getElementById(id);
 let offset = 0;
@@ -301,7 +330,7 @@ function hearts(x, y, n){
 // 어디를 눌러도 하트가 나옴
 addEventListener("click", e => { if (e.clientX || e.clientY) hearts(e.clientX, e.clientY, e.target.closest("#open") ? 80 : 12); });
 
-const NICKS = ["애기공쥬야","호양이야","애기천사야","사랑둥이야","사랑이 가득한 지예야"];
+const NICKS = ["애기공쥬","호양이","애기천사","사랑둥이","사랑이 가득한 지예"];
 let k = 0;
 function nextNick(){
   const b = $("nick"); b.textContent = NICKS[k = (k+1)%NICKS.length];
@@ -310,11 +339,84 @@ function nextNick(){
 $("nick").onclick = nextNick;
 setInterval(nextNick, 2600);
 
-$("open").onclick = () => {
-  if (now() < OPEN_AT) return;
-  $("secret").classList.add("opened");
+// ---- 봉투 열기: 뚜껑 열림 -> 접힌 편지가 올라옴 -> 봉투가 내려감 -> 편지가 한 칸씩 펼쳐짐 ----
+let run = 0;
+function resetLetter(){
+  run++;
+  const sec = $("secret");
+  sec.getAnimations({subtree:true}).forEach(a => { if (!(a instanceof CSSAnimation)) a.cancel(); });
+  sec.classList.remove("opened"); $("inside").innerHTML = ""; $("paper").innerHTML = "";
+  $("paper").style.visibility = $("flap").style.zIndex = ""; $("flap").classList.remove("inside-out"); $("open").disabled = false;
+}
+async function openLetter(){
+  if (now() < OPEN_AT || $("open").disabled) return;
+  picked = true; $("open").disabled = true;
+  const me = ++run, sec = $("secret"), env = $("env"), paper = $("paper"), flap = $("flap"), seal = env.querySelector(".seal");
+  const go = (e, frames, duration, more) => e.animate(frames, {duration, fill:"both", easing:"cubic-bezier(.45,.05,.3,1)", ...more}).finished;
+  const y = e => e.getBoundingClientRect().top - sec.getBoundingClientRect().top;
+
+  // 다 열린 모습을 미리 재어 둠 (화면에는 아직 안 보임)
+  const h0 = sec.offsetHeight, paperTop = y(paper), envH = env.offsetHeight;
   $("inside").innerHTML = new TextDecoder().decode(Uint8Array.from(atob(LETTER), c => c.charCodeAt(0)));
-};
+  const letter = $("inside").querySelector(".letter");
+  sec.classList.add("opened");
+  const h1 = sec.offsetHeight, H = letter.offsetHeight, endTop = y(letter);
+  sec.classList.remove("opened"); $("inside").hidden = true;
+
+  // 봉투에 들어갈 크기로 편지를 접음
+  const n = Math.ceil(H/(envH*.84)), h = H/n, folds = [];
+  let box = paper;
+  for (let i=0;i<n;i++){
+    const f = document.createElement("div"), face = document.createElement("div"), rear = document.createElement("div"), c = letter.cloneNode(true);
+    f.className = "fold"; face.className = "face"; rear.className = "rear";
+    f.style.height = h+"px"; c.style.top = -i*h+"px"; c.style.height = H+"px";
+    face.style.clipPath = `inset(${i ? 0 : -4}px -4px ${i < n-1 ? -.5 : -4}px)`;
+    face.append(c); f.append(face, rear); box.append(f); box = f; folds.push(f);
+    if (i) f.style.visibility = "hidden";
+  }
+  paper.style.perspectiveOrigin = `50% ${h}px`;
+  sec.scrollIntoView({behavior:"smooth", block:"start"});
+
+  try {
+    // 1. 토끼와 호랑이가 들썩이고 비켜남
+    go($("hint"), {opacity:[1,0]}, 300); go(sec.querySelector(".status"), {opacity:[1,0]}, 300);
+    await go(env, {rotate:["0deg","-2deg","2deg","-1.5deg","1deg","0deg"]}, 420, {easing:"ease-in-out"});
+    await go(seal, [{translate:"0 0",scale:"1"},{translate:"0 -10px",scale:"1.08",offset:.35},{translate:`0 ${envH*.2}px`,scale:".9"}], 420);
+    // 2. 뚜껑이 앞으로 들렸다가 뒤로 넘어감
+    paper.style.visibility = "visible";
+    await go(flap, {transform:["perspective(900px) rotateX(0deg)","perspective(900px) rotateX(90deg)"]}, 300, {easing:"ease-in"});
+    flap.style.zIndex = 1; flap.classList.add("inside-out");
+    go(flap, {transform:["perspective(900px) rotateX(90deg)","perspective(900px) rotateX(186deg)","perspective(900px) rotateX(180deg)"]}, 460, {easing:"ease-out"});
+    // 3. 접힌 편지가 봉투에서 올라옴
+    const up = -h*.8, end = endTop - paperTop;
+    await go(paper, {translate:["0 0",`0 ${up*1.04}px`,`0 ${up}px`]}, 820, {delay:200});
+    // 4. 봉투는 아래로 빠지고 편지는 제자리로
+    for (const e of [env.querySelector(".e-back"), env.querySelector(".e-front"), flap, seal])
+      go(e, e === seal ? {translate:[`0 ${envH*.2}px`,`0 ${envH*1.1}px`], opacity:[1,1,0]} : {translate:["0 0",`0 ${envH*.9}px`], opacity:[1,1,0]}, 620, {easing:"cubic-bezier(.5,0,.8,.6)"});
+    await go(paper, {translate:[`0 ${up}px`,`0 ${end}px`]}, 620, {delay:120});
+    // 5. 접힌 칸이 차례로 펼쳐짐
+    const step = 210, one = 560, all = step*(n-2)+one;
+    go(sec, {minHeight:[h0+"px",h1+"px"]}, all, {easing:"ease-out"});
+    await Promise.all(folds.slice(1).map((f, i) => {
+      // 앞으로 접힌 칸은 앞 칸과 함께, 뒤로 접힌 칸은 자기 차례에 보이기 시작함
+      go(f, {visibility:["hidden","visible"]}, 20, {delay:(i%2 ? i-1 : i)*step});
+      const from = i%2 ? 179 : -179, t = {delay:i*step};
+      go(f.firstChild, {"--shade":[1,0]}, one, t);
+      return go(f, {transform:[`rotateX(${from}deg)`,`rotateX(${-from*.03}deg)`,"rotateX(0deg)"], offset:[0,.8,1]}, one, {...t, easing:"cubic-bezier(.35,.25,.35,1)"});
+    }));
+  } catch { if (me !== run) return; }
+  if (me !== run) return;
+
+  // 6. 진짜 편지로 바꾸고 토끼와 호랑이가 뒤에서 고개를 내밈
+  const peek = seal.cloneNode(true);
+  $("inside").append(peek); $("inside").hidden = false; sec.classList.add("opened");
+  sec.getAnimations().forEach(a => a.cancel()); paper.innerHTML = "";
+  go(peek, {translate:["0 90px","0 -10px","0 0"]}, 620, {easing:"ease-out"});
+  const b = letter.getBoundingClientRect();
+  hearts(b.left+b.width/2, Math.max(b.top, 80), 60);
+  sec.scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("open").onclick = openLetter;
 // ---- 배경: 떨어지는 하트와 꽃잎, 떠오르는 풍선, 반짝이 ----
 {
   const rnd = (a, b) => a + Math.random()*(b-a), pick = a => a[Math.floor(Math.random()*a.length)];
@@ -374,11 +476,14 @@ function sulk(){
   scene(5, "흥이다 임마!", []);
   setTimeout(start, 2000);
 }
+// "빨리 말해"를 누를 때마다 차례로 나옴
+const TEASES = ["싫은데~ 안 알려줄 건데~", "뭐라고? 잘 안 들리는데~", "에베베베베 몰라 몰라", "말할 뻔했는데 까먹었지롱~", "궁금해? 궁금하면 500원~", "알려줄게! ...뻥이야 메롱"];
+let teased = 0;
 function tease(){
-  scene(2, "말할까~ 말까~", [["망치로 때리기", () => hit(cry)], ["빨리 말해", () => { $("say").textContent = "싫은데~ 안 알려줄 건데~"; wiggle(); }]]);
+  scene(2, "말할까~ 말까~", [["빨리 말해", () => { $("say").textContent = TEASES[teased++ % TEASES.length]; wiggle(); }], ["망치로 때리기", () => hit(cry)]]);
   wiggle();
 }
-function cry(){ scene(3, "으아앙 왜 때려!!", [["한 대 더 때리기", () => hit(giveUp)]]); }
+function cry(){ scene(3, "뿌에엥 왜 때려!!", [["한 대 더 때리기", () => hit(giveUp)]]); }
 function giveUp(){ scene(4, "알았어... 요기로 들어가... 훌쩍", [["들어가기", openDoor]]); }
 
 function hit(next){
